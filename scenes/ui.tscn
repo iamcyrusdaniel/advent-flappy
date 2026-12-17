@@ -31,6 +31,7 @@ offset_left = 1028.0
 offset_top = 8.0
 offset_right = 1153.0
 offset_bottom = 120.0
+theme_override_font_sizes/font_size = 78
 text = "0"
 
 [node name="Timer" type="Timer" parent="." unique_id=1368229985]

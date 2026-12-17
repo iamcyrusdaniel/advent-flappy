@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bfla1r118espb"]
+
+[ext_resource type="Script" uid="uid://dtdgitvfpq7oa" path="res://scripts/pipeset_script.gd" id="1_7y1j2"]
+[ext_resource type="PackedScene" uid="uid://bl18vldthf24p" path="res://scenes/pipe.tscn" id="2_g66jm"]
+
+[node name="pipeHolder" type="Node2D" unique_id=642138416]
+script = ExtResource("1_7y1j2")
+
+[node name="Pipe2" parent="." unique_id=1665830427 instance=ExtResource("2_g66jm")]
+position = Vector2(0, -300)
+
+[node name="Pipe3" parent="." unique_id=291939171 instance=ExtResource("2_g66jm")]
+position = Vector2(2795, -200)
+rotation = -3.1415925

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bl18vldthf24p"]
+
+[ext_resource type="Script" uid="uid://cspxydkbjrqnn" path="res://scripts/pipeScript.gd" id="1_8x3ej"]
+[ext_resource type="Texture2D" uid="uid://ckie0s8mj0ha1" path="res://assets/icicle.png" id="2_arpqm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74u0r"]
+size = Vector2(23, 529.5)
+
+[node name="Pipe" type="CharacterBody2D" unique_id=1665830427]
+script = ExtResource("1_8x3ej")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1765460339]
+position = Vector2(1400, -300)
+rotation = 3.1415927
+scale = Vector2(2, 2)
+texture = ExtResource("2_arpqm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1429233734]
+position = Vector2(1399.5, -344.75)
+shape = SubResource("RectangleShape2D_74u0r")
+
+[connection signal="child_entered_tree" from="CollisionShape2D" to="." method="_on_collision_shape_2d_child_entered_tree"]
