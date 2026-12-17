@@ -1,0 +1,99 @@
+[gd_scene format=4 uid="uid://dc7x41v5fx3ok"]
+
+[ext_resource type="PackedScene" uid="uid://cb56q2212ecrh" path="res://scenes/floor.tscn" id="2_8ifl6"]
+[ext_resource type="PackedScene" uid="uid://lnalkcegtwh5" path="res://scenes/player.tscn" id="2_twn0q"]
+[ext_resource type="Texture2D" uid="uid://b2ogeib8d7rkv" path="res://assets/floor.png" id="3_hhxvm"]
+[ext_resource type="Texture2D" uid="uid://dv05trctabaw8" path="res://assets/dirt.png" id="4_w16ng"]
+[ext_resource type="Texture2D" uid="uid://cm7afnwrleyoj" path="res://assets/clouds.png" id="5_w16ng"]
+[ext_resource type="PackedScene" uid="uid://cywcvhkqh0eyr" path="res://scenes/pipeSpawner.tscn" id="6_dmtm4"]
+[ext_resource type="Script" uid="uid://bug1o1ruw5fn3" path="res://scripts/pipe_spawner.gd" id="7_1xypn"]
+[ext_resource type="PackedScene" uid="uid://bfla1r118espb" path="res://scenes/pipe_holder.tscn" id="8_dmtm4"]
+[ext_resource type="PackedScene" uid="uid://4p4uyc6ut7qc" path="res://scenes/ui.tscn" id="9_1xypn"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1jq6i"]
+texture = ExtResource("3_hhxvm")
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_al2iq"]
+texture = ExtResource("4_w16ng")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_sar82"]
+sources/0 = SubResource("TileSetAtlasSource_1jq6i")
+sources/2 = SubResource("TileSetAtlasSource_al2iq")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dmtm4"]
+texture = ExtResource("5_w16ng")
+0:0/0 = 0
+1:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_dmtm4"]
+sources/0 = SubResource("TileSetAtlasSource_dmtm4")
+
+[node name="MainScene" type="Node2D" unique_id=2053400012]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=924657501]
+offset_left = -617.0
+offset_top = -347.0
+offset_right = 679.0
+offset_bottom = 346.0
+color = Color(1, 1, 1, 0.44705883)
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" parent="." unique_id=352085720 instance=ExtResource("2_twn0q")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=521623121]
+
+[node name="Floor" parent="." unique_id=1255416698 instance=ExtResource("2_8ifl6")]
+visible = false
+position = Vector2(-576, -233)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=538202232]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(-80, 0)
+repeat_times = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=1837852784]
+texture_filter = 1
+scale = Vector2(2, 4)
+tile_map_data = PackedByteArray("AADu/wMAAAAAAAEAAADv/wMAAAABAAEAAADw/wMAAAAAAAEAAADx/wMAAAABAAEAAADy/wMAAAAAAAEAAADz/wMAAAABAAEAAAD0/wMAAAAAAAEAAAD1/wMAAAABAAEAAAD2/wMAAAAAAAEAAAD3/wMAAAABAAEAAAD4/wMAAAAAAAEAAAD5/wMAAAABAAEAAAD6/wMAAAAAAAEAAAD7/wMAAAABAAEAAAD8/wMAAAAAAAEAAAD9/wMAAAABAAEAAAD+/wMAAAAAAAEAAAD//wMAAAABAAEAAAAAAAMAAAAAAAEAAAABAAMAAAABAAEAAAACAAMAAAAAAAEAAAADAAMAAAABAAEAAAAEAAMAAAAAAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAABAAEAAAAIAAMAAAAAAAEAAAAJAAMAAAABAAEAAAAKAAMAAAAAAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAEAAAANAAMAAAABAAEAAAAOAAMAAAAAAAEAAAAPAAMAAAABAAEAAAAQAAMAAAAAAAEAAAARAAMAAAABAAEAAADu/wQAAgAAAAEAAADv/wQAAgABAAEAAADy/wQAAgAAAAEAAADz/wQAAgABAAEAAAD2/wQAAgAAAAEAAAD3/wQAAgABAAEAAAD6/wQAAgAAAAEAAAD7/wQAAgABAAEAAAD+/wQAAgAAAAEAAAD//wQAAgABAAEAAAACAAQAAgAAAAEAAAADAAQAAgABAAEAAAAGAAQAAgAAAAEAAAAHAAQAAgABAAEAAAAKAAQAAgAAAAEAAAALAAQAAgABAAEAAAAOAAQAAgAAAAEAAAAPAAQAAgABAAEAAADw/wQAAgAAAAAAAADx/wQAAgABAAAAAAD0/wQAAgAAAAAAAAD1/wQAAgABAAAAAAD4/wQAAgAAAAAAAAD5/wQAAgABAAAAAAD8/wQAAgAAAAAAAAD9/wQAAgABAAAAAAAAAAQAAgAAAAAAAAABAAQAAgABAAAAAAAEAAQAAgAAAAAAAAAFAAQAAgABAAAAAAAIAAQAAgAAAAAAAAAJAAQAAgABAAAAAAAMAAQAAgAAAAAAAAANAAQAAgABAAAAAAAQAAQAAgAAAAAAAAARAAQAAgABAAAAAAA=")
+tile_set = SubResource("TileSet_sar82")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1392995097]
+scale = Vector2(4, 4)
+repeat_size = Vector2(288, 0)
+autoscroll = Vector2(-30, 0)
+repeat_times = 5
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D2" unique_id=939102155]
+tile_map_data = PackedByteArray("AAD3//v/AAAAAAAAAAD4//v/AAABAAAAAAD5//v/AAAAAAAAAAD6//v/AAABAAAAAAD7//v/AAAAAAAAAAD8//v/AAABAAAAAAD9//v/AAAAAAAAAAD+//v/AAABAAAAAAD///v/AAAAAAAAAAAAAPv/AAABAAAAAAABAPv/AAAAAAAAAAACAPv/AAABAAAAAAADAPv/AAAAAAAAAAAEAPv/AAABAAAAAAAFAPv/AAAAAAAAAAAGAPv/AAABAAAAAAAHAPv/AAAAAAAAAAAIAPv/AAABAAAAAAD3//z/AAAAAAAAAAD4//z/AAABAAAAAAD5//z/AAAAAAAAAAD6//z/AAABAAAAAAD7//z/AAAAAAAAAAD8//z/AAABAAAAAAD9//z/AAAAAAAAAAD+//z/AAABAAAAAAAHAPz/AAAAAAAAAAAIAPz/AAABAAAAAAAFAPz/AAAAAAAAAAAGAPz/AAABAAAAAAADAPz/AAAAAAAAAAAEAPz/AAABAAAAAAABAPz/AAAAAAAAAAACAPz/AAABAAAAAAD///z/AAAAAAAAAAAAAPz/AAABAAAAAAA=")
+tile_set = SubResource("TileSet_dmtm4")
+
+[node name="PipeSpawner" parent="." unique_id=39483375 instance=ExtResource("6_dmtm4")]
+script = ExtResource("7_1xypn")
+
+[node name="pipeTimer" type="Timer" parent="PipeSpawner" unique_id=188979921]
+wait_time = 2.0
+autostart = true
+
+[node name="pipeHolder" parent="PipeSpawner" unique_id=642138416 instance=ExtResource("8_dmtm4")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1101866618]
+
+[node name="Ui" parent="CanvasLayer" unique_id=312510479 node_paths=PackedStringArray("player") instance=ExtResource("9_1xypn")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3.0
+offset_top = 37.0
+offset_right = 3.0
+offset_bottom = 37.0
+grow_horizontal = 1
+grow_vertical = 1
+player = NodePath("../../Player")
+
+[connection signal="timeout" from="PipeSpawner/pipeTimer" to="PipeSpawner" method="_on_pipe_timer_timeout"]
