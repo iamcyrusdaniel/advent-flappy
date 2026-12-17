@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cb56q2212ecrh"]
+
+[ext_resource type="Script" uid="uid://n46dhf0pxsvq" path="res://scripts/boundaryScript.gd" id="1_kuqtn"]
+[ext_resource type="Texture2D" uid="uid://ec2ano4dq24w" path="res://icon.svg" id="1_ukw5w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sar82"]
+size = Vector2(1152, 129)
+
+[node name="Floor" type="StaticBody2D" unique_id=1343430190]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_kuqtn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2076035413]
+position = Vector2(576, 680)
+scale = Vector2(9, 1)
+texture = ExtResource("1_ukw5w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=517867047]
+position = Vector2(576, 680.5)
+shape = SubResource("RectangleShape2D_sar82")
