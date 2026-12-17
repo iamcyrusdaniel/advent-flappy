@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://4p4uyc6ut7qc"]
+
+[ext_resource type="Script" uid="uid://27ii8vd46ig6" path="res://scripts/ui.gd" id="1_nt7q6"]
+
+[node name="Ui" type="Control" unique_id=312510479]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nt7q6")
+
+[node name="Control" type="Control" parent="." unique_id=1655513245]
+anchors_preset = 0
+offset_right = 1151.0
+offset_bottom = 649.0
+
+[node name="Button" type="Button" parent="Control" unique_id=2035013792]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 258.0
+offset_right = 789.0
+offset_bottom = 374.0
+theme_override_font_sizes/font_size = 42
+text = "PLAY AGAIN!!!!"
+
+[node name="Label" type="Label" parent="." unique_id=579518063]
+layout_mode = 0
+offset_left = 1028.0
+offset_top = 8.0
+offset_right = 1153.0
+offset_bottom = 120.0
+text = "0"
+
+[node name="Timer" type="Timer" parent="." unique_id=1368229985]
+wait_time = 2.0
+autostart = true
+
+[connection signal="pressed" from="Control/Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
