@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://lnalkcegtwh5"]
+
+[ext_resource type="Script" uid="uid://607cwdguhfin" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://b5npgru7h6h7o" path="res://assets/SwoleSanta.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sar82"]
+size = Vector2(11.875, 12.8125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqtn"]
+size = Vector2(20.5, 23)
+
+[node name="Player" type="CharacterBody2D" unique_id=352085720]
+scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=794490531]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_sar82")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=969583909]
+texture_filter = 1
+texture = ExtResource("2_g2els")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=532971758]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=588594342]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_kuqtn")
+debug_color = Color(0.41774592, 0.56743586, 0.5833193, 0.41960785)
+
+[connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
